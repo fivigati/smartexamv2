@@ -5,100 +5,210 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#ec4899">
-    <title>Smart Exam V2 - Pengelola</title>
+    <title>Smart Exam V2 - Dashboard Pengelola</title>
     <link rel="icon" type="image/png" href="favicon.png?v=3">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f1f5f9; min-height: 100vh; overflow-x: hidden; }
-        .glow { position: fixed; width: 70vw; height: 70vw; filter: blur(120px); opacity: .4; z-index: -1; pointer-events: none; }
-        .glow-1 { top: -20%; left: -20%; background: linear-gradient(135deg, #a5b4fc, #e879f9); }
-        .glow-2 { bottom: -20%; right: -20%; background: linear-gradient(135deg, #f472b6, #818cf8); }
-        .glass { background: rgba(255,255,255,.75); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,.6); box-shadow: 0 20px 40px rgba(0,0,0,.08); }
-        .field { width: 100%; padding: .75rem 1rem; border-radius: 1rem; background: rgba(255,255,255,.8); border: 1px solid #fff; font-size: .75rem; font-weight: 600; outline: none; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-        .field:focus { border-color: #c084fc; box-shadow: 0 0 0 4px rgba(192,132,252,.15); }
-        .btn { border-radius: 1rem; padding: .65rem 1rem; font-size: .75rem; font-weight: 700; transition: .15s; }
-        .btn:active { transform: scale(.98); }
-        .btn:disabled { opacity: .45; cursor: not-allowed; }
-        .btn-main { color: #fff; background: linear-gradient(90deg, #7c3aed, #9333ea, #ec4899); box-shadow: 0 10px 20px -8px rgba(147,51,234,.5); }
-        .btn-soft { background: #fff; color: #7c3aed; border: 1px solid #e9d5ff; }
-        .btn-danger { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
-        .label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #64748b; }
+        /* Tampilan mengikuti dashboard guru (guru.html). */
+        :root { --utama:linear-gradient(to right,#7c3aed,#9333ea,#ec4899); }
+        html { font-size:90%; }
+        body { font-family:'Plus Jakarta Sans', sans-serif; background:#f1f5f9; }
+        .glow { position:fixed; width:70vw; height:70vw; filter:blur(120px); opacity:.4; z-index:-1; pointer-events:none; }
+        .glow.satu { top:-20%; left:-20%; background:linear-gradient(135deg,#a5b4fc,#e879f9); }
+        .glow.dua { bottom:-20%; right:-20%; background:linear-gradient(135deg,#f472b6,#818cf8); }
+        i[class*="icon-"] { display:inline-block; line-height:1; }
+        :focus-visible { outline:2px solid #9333ea; outline-offset:2px; }
+
+        /* Tombol */
+        .primary, .ghost, .danger, .danger-quiet { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:2.75rem; padding:.6rem 1.1rem; border-radius:1rem; font-weight:700; font-size:.875rem; line-height:1.2; border:1px solid transparent; transition:background-color .15s, border-color .15s; }
+        .primary { color:#fff; background:var(--utama) border-box; box-shadow:0 10px 15px -3px rgb(168 85 247 / .25); }
+        .primary:hover { opacity:.95; }
+        .ghost { background:#fff; border-color:#e2e8f0; color:#334155; box-shadow:0 1px 2px rgb(15 23 42 / .06); }
+        .ghost:hover { background:#faf5ff; border-color:#d8b4fe; color:#7e22ce; }
+        .danger { background:#e11d48; color:#fff; }
+        .danger:hover { background:#be123c; }
+        .danger-quiet { background:#fff1f2; border-color:#fecdd3; color:#be123c; }
+        .danger-quiet:hover { background:#ffe4e6; }
+        :is(.primary, .ghost, .danger, .danger-quiet):disabled { opacity:.45; cursor:not-allowed; }
+        .act-btn { min-width:2.75rem; min-height:2.75rem; padding:0 .65rem; border-radius:.65rem; display:inline-flex; align-items:center; justify-content:center; gap:.4rem; background:#f1f5f9; color:#475569; font-size:.8125rem; font-weight:700; white-space:nowrap; }
+        .act-btn:hover { background:#e2e8f0; }
+        .act-btn.purple { background:#faf5ff; color:#7e22ce; }
+        .act-btn.purple:hover { background:#f3e8ff; }
+        .act-btn.green { background:#ecfdf5; color:#047857; }
+        .act-btn.green:hover { background:#d1fae5; }
+        .act-btn.red { background:#fff1f2; color:#be123c; }
+        .act-btn.red:hover { background:#ffe4e6; }
+        .act-btn:disabled { opacity:.35; cursor:not-allowed; }
+
+        /* Formulir. 16px di HP supaya iPhone tidak memperbesar halaman saat mengetik. */
+        .field { display:block; width:100%; min-height:2.75rem; padding:.6rem .85rem; border-radius:.75rem; border:1px solid #cbd5e1; background:#fff; font-size:16px; font-weight:500; color:#1e293b; outline:none; }
+        .field::placeholder { color:#64748b; font-weight:400; }
+        .field:focus { border-color:#c084fc; box-shadow:0 0 0 4px rgb(192 132 252 / .2); }
+        .label { display:block; font-size:.8125rem; font-weight:700; color:#334155; margin:0 0 .35rem; }
+
+        .card { background:#fff; border:1px solid #e2e8f0; border-radius:1.15rem; box-shadow:0 1px 3px rgb(15 23 42 / .05); }
+        .tile { display:inline-flex; align-items:center; justify-content:center; flex:none; width:2.5rem; height:2.5rem; border-radius:.75rem; font-size:1.15rem; }
+        .stat { position:relative; overflow:hidden; border-radius:1.15rem; border:1px solid; padding:1rem; box-shadow:0 1px 3px rgb(15 23 42 / .05); text-align:left; }
+        .stat .ghost-icon { position:absolute; right:.6rem; bottom:-.55rem; font-size:3.4rem; opacity:.09; pointer-events:none; }
+        .sec-head { display:flex; align-items:center; gap:.75rem; padding-bottom:1rem; margin-bottom:1rem; border-bottom:1px solid #f1f5f9; }
+        .pill { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; padding:.2rem .6rem; border-radius:999px; font-size:.75rem; font-weight:600; white-space:nowrap; border:1px solid transparent; }
+
+        /* Menu samping */
+        .menu-item { display:flex; align-items:center; gap:.75rem; width:100%; min-height:2.75rem; padding:.6rem .8rem; border-radius:.75rem; font-size:.875rem; font-weight:600; color:#475569; text-align:left; white-space:nowrap; }
+        .menu-item:hover { background:#faf5ff; color:#7e22ce; }
+        .menu-item.active { background:var(--utama); color:#fff; font-weight:700; box-shadow:0 10px 15px -3px rgb(168 85 247 / .25); }
+        .menu-item i { width:1.25rem; text-align:center; font-size:1.1rem; }
+        .menu-count { min-width:1.5rem; padding:.1rem .4rem; border-radius:999px; background:#fef3c7; color:#92400e; font-size:.75rem; font-weight:700; text-align:center; }
+        .tabs { display:flex; gap:.25rem; padding:.3rem; border-radius:1rem; border:1px solid #fff; background:rgb(226 232 240 / .7); font-size:.875rem; font-weight:700; overflow-x:auto; }
+        .tabs button { flex:1 0 auto; min-height:2.4rem; padding:0 .8rem; border-radius:.75rem; color:#475569; white-space:nowrap; }
+        .tabs button:hover { color:#0f172a; }
+        .tabs button.on { background:#fff; color:#9333ea; box-shadow:0 1px 2px rgb(15 23 42 / .1); }
+
+        /* Tabel */
+        th { font-size:.75rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#64748b; text-align:center; padding:.95rem .75rem; white-space:nowrap; }
+        td { padding:.8rem .75rem; font-size:.875rem; vertical-align:middle; text-align:center; }
+        tbody tr { border-top:1px solid #f1f5f9; }
+        tbody tr:hover { background:#f8fafc; }
+        td.c-main { text-align:left; }
+        td.c-info .sub { white-space:nowrap; }
+        td .sub { font-size:.8125rem; color:#64748b; }
+        td.c-act > div { display:flex; justify-content:center; gap:.35rem; }
+        td.c-status .pill { min-width:6.1rem; }
+
+        /* HP dan tablet: setiap baris menjadi kartu. */
+        @media (max-width:1279px) {
+            table, tbody { display:block; }
+            thead { display:none; }
+            tbody tr { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:.75rem; padding:.9rem 1rem; }
+            tbody tr:first-child { border-top:0; }
+            td { padding:0; text-align:left; }
+            td.c-empty { grid-column:1 / -1; }
+            td.c-main { grid-column:1; grid-row:1; padding-bottom:.5rem; overflow-wrap:anywhere; }
+            td.c-status { grid-column:2; grid-row:1; }
+            td.c-info { grid-column:1 / -1; display:grid; grid-template-columns:6.5rem minmax(0,1fr); gap:.5rem; padding:.15rem 0; }
+            td.c-info::before { content:attr(data-label); font-size:.8125rem; color:#475569; }
+            td.c-act { grid-column:1 / -1; padding-top:.6rem; }
+            td.c-act > div { flex-wrap:wrap; justify-content:flex-start; }
+        }
+        @media (min-width:768px) {
+            .field { font-size:.875rem; }
+            .act-btn { min-width:2.25rem; min-height:2.25rem; }
+            .primary, .ghost, .danger, .danger-quiet, .field { min-height:2.6rem; }
+            .tabs button { min-height:2rem; }
+        }
+        @media (max-width:767px) { .act-btn, .primary, .ghost, .danger, .danger-quiet, .menu-item, .tabs button { min-height:44px; } }
+
+        /* Dialog bawaan browser: fokus tertahan di dalamnya dan Esc menutup. */
+        dialog { color:inherit; }
+        dialog::backdrop { background:rgb(15 23 42 / .5); }
+        #modal { width:min(26rem, calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); margin:auto; border-radius:1.5rem; }
+        #detail { width:min(34rem, 100vw); max-width:100vw; height:100dvh; max-height:100dvh; margin:0 0 0 auto; }
+        @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
     </style>
 </head>
-<body class="text-slate-700 p-4">
-    <div class="glow glow-1"></div>
-    <div class="glow glow-2"></div>
+<body class="min-h-screen text-slate-700">
+    <div class="glow satu"></div>
+    <div class="glow dua"></div>
 
-    <!-- Notifikasi -->
-    <div id="toast" role="status" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm flex items-center gap-3 p-4 rounded-2xl bg-white/95 shadow-2xl border border-white transition-all duration-500 -translate-y-[250%]">
-        <div id="toastIcon" class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-white"><i></i></div>
-        <div>
-            <div id="toastTitle" class="text-sm font-extrabold text-slate-800"></div>
-            <div id="toastText" class="text-xs text-slate-500"></div>
-        </div>
+    <p id="toast" role="status" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:right-6 md:translate-x-0 z-[80] w-[92%] max-w-sm rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-xl"></p>
+
+    <!-- Memuat -->
+    <div id="viewLoading" class="min-h-screen flex flex-col items-center justify-center gap-4 p-4 text-sm font-semibold text-slate-500 text-center">
+        <p id="loadingText"><i class="icon-loader-circle animate-spin mr-2 text-purple-600"></i>Memuat dashboard...</p>
+        <button type="button" id="retryBtn" class="primary hidden">Coba lagi</button>
     </div>
 
-    <form id="loginForm" class="hidden glass w-full max-w-md mx-auto mt-16 rounded-[2.5rem] p-8 space-y-4">
-        <div class="text-center">
-            <img src="logo.webp" alt="" class="w-20 h-20 mx-auto mb-4">
-            <h1 class="text-2xl font-extrabold text-slate-800">Smart Exam <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">V2</span></h1>
-            <p class="text-slate-500 text-xs mt-1 font-medium">Panel Pengelola</p>
-        </div>
-        <input class="field" type="email" id="email" placeholder="Email" autocomplete="username" required>
-        <input class="field" type="password" id="password" placeholder="Password" autocomplete="current-password" required>
-        <button id="loginBtn" class="btn btn-main w-full">Masuk</button>
-    </form>
-
-    <main id="panel" class="hidden max-w-4xl mx-auto pb-12">
-        <header class="flex items-center justify-between gap-3 my-4">
-            <div>
+    <!-- Login -->
+    <main id="viewLogin" class="hidden p-4 pt-16">
+        <form id="loginForm" class="card w-full max-w-md mx-auto !rounded-[2rem] p-8 space-y-4">
+            <div class="text-center">
+                <img src="logo.webp" alt="" class="w-20 h-20 mx-auto mb-4">
                 <h1 class="text-2xl font-extrabold text-slate-800">Smart Exam <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">V2</span></h1>
-                <p class="text-xs text-slate-500">Panel Pengelola &bull; <span id="loadedAt"></span></p>
+                <p class="text-slate-600 text-sm mt-1 font-medium">Dashboard Pengelola</p>
             </div>
-            <div class="flex gap-2">
-                <button type="button" id="refreshBtn" class="btn btn-soft"><i class="fas fa-rotate"></i> <span class="hidden sm:inline">Muat ulang</span></button>
-                <button type="button" id="logoutBtn" class="btn btn-danger"><i class="fas fa-right-from-bracket"></i> <span class="hidden sm:inline">Keluar</span></button>
-            </div>
-        </header>
-
-        <div id="stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-
-        <div class="flex flex-col sm:flex-row gap-2 mt-4">
-            <input id="search" class="field" type="search" placeholder="Cari nama sekolah atau NPSN...">
-            <select id="filter" class="field sm:w-56" aria-label="Saring sekolah">
-                <option value="all">Semua sekolah</option>
-                <option value="pending">Belum aktif</option>
-                <option value="paid">Paket berbayar</option>
-                <option value="expiring">Habis dalam 7 hari / lewat</option>
-            </select>
-        </div>
-
-        <div id="list" class="space-y-3 mt-4"></div>
-
-        <section class="glass rounded-3xl p-5 mt-6">
-            <h2 class="text-sm font-extrabold text-slate-800"><i class="fas fa-clock-rotate-left text-purple-500 mr-2"></i>Riwayat perubahan</h2>
-            <p class="text-[11px] text-slate-500 mt-1">Dibaca dari database. Yang tercantum di sini sudah tersimpan.</p>
-            <ul id="history" class="mt-3 divide-y divide-slate-100"></ul>
-        </section>
+            <label class="block"><span class="label">Email</span><input class="field" type="email" id="email" autocomplete="username" required></label>
+            <label class="block"><span class="label">Password</span><input class="field" type="password" id="password" autocomplete="current-password" required></label>
+            <button id="loginBtn" class="primary w-full">Masuk</button>
+        </form>
     </main>
 
-    <!-- Dialog -->
-    <div id="modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
-        <form id="modalForm" class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 my-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Dashboard -->
+    <div id="viewPanel" class="hidden">
+        <div id="sideBackdrop" class="hidden fixed inset-0 bg-slate-900/40 z-30 md:hidden"></div>
+        <div class="flex min-h-screen">
+            <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-40 h-[100dvh] w-64 shrink-0 invisible md:visible -translate-x-full md:translate-x-0 transition-all duration-200 bg-white/95 md:bg-white/75 backdrop-blur-xl border-r border-white/60 shadow-sm flex flex-col">
+                <div class="flex items-center gap-3 px-4 min-h-[4.5rem] py-3 border-b border-slate-100">
+                    <img src="logo.webp" alt="" class="w-10 h-10 shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="font-extrabold text-slate-900 leading-tight whitespace-nowrap">Smart Exam <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">V2</span></div>
+                        <div class="text-[.6875rem] font-medium text-slate-600">Panel Pengelola</div>
+                    </div>
+                    <button type="button" id="btnCloseMenu" class="md:hidden act-btn" aria-label="Tutup menu"><i class="icon-x text-lg"></i></button>
+                </div>
+                <nav id="menu" aria-label="Menu pengelola" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
+                <div class="p-3 border-t border-slate-100">
+                    <button type="button" id="logoutBtn" class="menu-item !text-rose-700 hover:!bg-rose-50"><i class="icon-log-out"></i>Keluar</button>
+                </div>
+            </aside>
+
+            <main class="flex-1 min-w-0 p-4 md:p-8">
+                <header class="flex items-start md:items-end justify-between gap-3 mb-5 pb-4 border-b border-slate-200/70">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <button type="button" id="btnMenu" class="md:hidden act-btn shrink-0 !bg-white border border-slate-300" aria-label="Buka menu"><i class="icon-menu"></i></button>
+                        <div>
+                            <h1 id="pageTitle" class="text-xl md:text-[1.65rem] font-extrabold tracking-tight text-slate-800 leading-tight"></h1>
+                            <p id="pageSubtitle" class="text-sm font-medium text-slate-600 mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span id="loadedAt" class="hidden md:inline text-[.8125rem] text-slate-600"></span>
+                        <button type="button" id="refreshBtn" class="ghost" aria-label="Muat ulang data"><i class="icon-rotate-cw"></i><span class="hidden sm:inline">Muat Ulang</span></button>
+                    </div>
+                </header>
+                <div id="stats" class="hidden grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 mb-4 md:mb-6"></div>
+                <div id="tools" class="hidden flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="relative w-full sm:w-80">
+                        <i class="icon-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                        <input id="search" type="search" class="field pl-9">
+                    </div>
+                    <div id="tabs" class="tabs w-full sm:w-auto" role="group" aria-label="Saring daftar"></div>
+                </div>
+                <div id="content"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Detail sekolah -->
+    <dialog id="detail" aria-labelledby="detailTitle" class="bg-white shadow-2xl p-0">
+        <div class="sticky top-0 z-10 flex items-start gap-3 bg-white border-b border-slate-100 p-4 md:p-5">
+            <div class="min-w-0 flex-1">
+                <h2 id="detailTitle" class="text-lg font-extrabold text-slate-900 leading-tight"></h2>
+                <p id="detailSub" class="text-sm text-slate-600 mt-1"></p>
+            </div>
+            <button type="button" id="detailClose" class="act-btn" aria-label="Tutup"><i class="icon-x text-lg"></i></button>
+        </div>
+        <div id="detailBody" class="p-4 md:p-5 space-y-5"></div>
+    </dialog>
+
+    <!-- Dialog tindakan -->
+    <dialog id="modal" aria-labelledby="modalTitle" class="bg-white shadow-2xl p-0">
+        <form id="modalForm" class="p-6">
             <h2 id="modalTitle" class="text-lg font-extrabold text-slate-800"></h2>
-            <p id="modalSchool" class="text-xs font-bold text-purple-600 mt-1"></p>
-            <div id="modalBody" class="mt-4 space-y-3 text-xs"></div>
+            <p id="modalSchool" class="text-sm font-bold text-purple-700 mt-1"></p>
+            <div id="modalBody" class="mt-4 space-y-3 text-sm"></div>
+            <p id="modalError" role="alert" class="hidden mt-3 rounded-xl bg-rose-50 text-rose-700 text-sm font-semibold p-3"></p>
             <div class="flex gap-2 mt-5">
-                <button type="button" id="modalCancel" class="btn btn-soft flex-1">Batal</button>
-                <button type="submit" id="modalOk" class="btn btn-main flex-1"></button>
+                <button type="button" id="modalCancel" class="ghost flex-1">Batal</button>
+                <button type="submit" id="modalOk" class="primary flex-1"></button>
             </div>
         </form>
-    </div>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/config.js"></script>
-    <script src="js/pengelola.js?v=2"></script>
+    <script src="js/pengelola.js?v=3"></script>
 </body>
 </html>
